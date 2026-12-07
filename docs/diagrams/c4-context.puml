@@ -1,0 +1,32 @@
+@startuml c4-context
+!include <C4/C4_Context>
+
+title rmu-mfe-npcs - System context
+
+Person(user, "Player or game master", "Browses the creature catalog, keeps NPCs of their own and rolls encounters.")
+System(npcs, "rmu-mfe-npcs", "Micro frontend for the creatures, NPCs and encounters of RMU Engine.")
+System_Ext(shell, "rmu-mfe-shell", "Host application: sign-in, layout and routes to the remotes.")
+System_Ext(assets, "rmu-mfe-assets", "Static images and translations.")
+System_Ext(npcs_api, "rmu-api-npcs", "Creatures, NPCs and encounter tables.")
+System_Ext(core_api, "rmu-api-core", "Realms, skills and enumerations.")
+System_Ext(tables_api, "rmu-api-attack-tables", "Attack, critical and fumble tables.")
+System_Ext(spells_api, "rmu-api-spells", "Spell lists.")
+System_Ext(strategic_api, "rmu-api-strategic", "Campaigns, factions and treasure.")
+System_Ext(tactical_api, "rmu-api-tactical", "Tactical games and their actors.")
+System_Ext(media_api, "rmu-api-media", "Images uploaded by users.")
+System_Ext(keycloak, "Keycloak", "Identity provider of the rmu realm.")
+
+Rel(user, shell, "Opens RMU Engine in", "HTTPS")
+Rel(shell, npcs, "Loads and mounts under /npcs", "Module Federation")
+Rel(shell, keycloak, "Signs the user in", "OIDC")
+Rel(npcs, npcs_api, "Reads and changes NPCs, resolves encounters", "REST/HTTPS")
+Rel(npcs, core_api, "Reads realms, skills and enumerations", "REST/HTTPS")
+Rel(npcs, tables_api, "Reads the names of the attack and fumble tables", "REST/HTTPS")
+Rel(npcs, spells_api, "Reads the spell lists a skill specializes in", "REST/HTTPS")
+Rel(npcs, strategic_api, "Reads campaigns and factions, rolls and awards treasure", "REST/HTTPS")
+Rel(npcs, tactical_api, "Adds the creatures of an encounter to a game", "REST/HTTPS")
+Rel(npcs, media_api, "Lists and uploads the images of an NPC", "REST/HTTPS")
+Rel(npcs, assets, "Loads images and translations", "HTTPS")
+
+SHOW_LEGEND()
+@enduml
