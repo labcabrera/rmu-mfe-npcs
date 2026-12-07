@@ -1,3 +1,5 @@
+## [0.1.1](https://github.com/labcabrera/rmu-mfe-npcs/compare/0.1.0...0.1.1) (2026-12-07)
+
 # [0.1.0](https://github.com/labcabrera/rmu-mfe-npcs/compare/0.0.0...0.1.0) (2026-11-11)
 
 
